@@ -1,0 +1,25 @@
+// Container recipe: dev_scripts/copy_config.sh rebuilds devcontainer.json from this file
+// on every start. After editing run "Dev Containers: Rebuild Container" (or first
+// python3 /workspaces/dev_scripts/compose/compose_config.py build to preview).
+// Options: python3 /workspaces/dev_scripts/compose/compose_config.py list (parts: ... parts)
+// or the commented example /workspaces/dev_scripts/compose/recipe_example.jsonc
+{
+  // Preset vite_shared: Vite + React app on the node_modules volume shared by all vite_shared projects; all package.json sections synced from templates/vite
+  // Keys below replace the preset's; "include" adds to it.
+  "preset": "vite_shared",
+  // Browser/E2E (my-e2e-dev:26 = my-node-dev:26 + Playwright Chromium/Firefox + Xvfb, user node)
+  "stack": "e2e",
+  // package.json sections overwritten on start from dev_scripts/templates/<flavor>/package.json (pick one flavor) - any of: vite | nextjs | node | vite_scripts | vite_dependencies | vite_devDependencies | nextjs_scripts | nextjs_dependencies | nextjs_devDependencies | node_scripts | node_dependencies | node_devDependencies
+  "sync": [
+    "vite",
+    "vite_dependencies",
+    "vite_devDependencies"
+  ],
+  // optional features - any of: caddy_ca | nextjs | network | images_host | ck3_mod | ck3_game | vic3_mod | vic3_game | workspace_volume
+  "features": [
+    "caddy_ca",
+    "workspace_volume"
+  ],
+  // AI agent config volumes (Claude, Codex, agy) - one of: shared | isolated
+  "agents": "shared"
+}
