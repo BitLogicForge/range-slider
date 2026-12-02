@@ -1,2 +1,2 @@
 export { RangeSlider } from './RangeSlider'
-export type { RangeSliderProps, SliderMark, SliderValue } from './types'
+export type { RangeSliderProps, SliderItem, SliderMark, SliderValue } from './types'

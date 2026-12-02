@@ -1,4 +1,4 @@
-import type { RangeSliderProps, Scale, SliderMark } from '../types'
+import type { RangeSliderProps, Scale, SliderItem } from '../types'
 
 const MAX_AUTO_MARKS = 100
 
@@ -6,7 +6,7 @@ const MAX_AUTO_MARKS = 100
 export function buildMarks(
   marks: RangeSliderProps['marks'],
   { min, max, step, span, precision }: Scale,
-): SliderMark[] {
+): SliderItem[] {
   if (!marks) return []
   if (marks === true) {
     const count = Math.floor(span / step)

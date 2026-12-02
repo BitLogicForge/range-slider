@@ -1,4 +1,4 @@
-import type { KeyboardEvent, Ref } from 'react'
+import type { KeyboardEvent, ReactNode, Ref } from 'react'
 import { classNames, cssVars } from '../utils/dom'
 
 interface ThumbProps {
@@ -10,9 +10,10 @@ interface ThumbProps {
   max: number
   active: boolean
   disabled: boolean
-  orientation: 'horizontal' | 'vertical'
-  showTooltip: boolean
-  formatValue?: (value: number) => string
+  /** Tooltip content; omit for no tooltip. */
+  tooltip?: ReactNode
+  /** Human-readable value for screen readers. */
+  valueText?: string
   label?: string
   labelledBy?: string
   onKeyDown: (e: KeyboardEvent) => void
@@ -27,9 +28,8 @@ export function Thumb({
   max,
   active,
   disabled,
-  orientation,
-  showTooltip,
-  formatValue,
+  tooltip,
+  valueText,
   label,
   labelledBy,
   onKeyDown,
@@ -44,18 +44,17 @@ export function Thumb({
       tabIndex={disabled ? -1 : 0}
       aria-label={label}
       aria-labelledby={labelledBy}
-      aria-orientation={orientation}
       aria-disabled={disabled || undefined}
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={value}
-      aria-valuetext={formatValue?.(value)}
+      aria-valuetext={valueText}
       onKeyDown={onKeyDown}
       onFocus={onFocus}
     >
-      {showTooltip && (
+      {tooltip != null && (
         <span className="rs__tooltip" aria-hidden="true">
-          {formatValue ? formatValue(value) : value}
+          {tooltip}
         </span>
       )}
     </div>

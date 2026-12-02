@@ -6,13 +6,9 @@ export const isRtl = (el: Element | null) =>
 /** Pointer position along the rail: 0 at min, 1 at max (unclamped). */
 export function pointerRatio(
   rail: Element,
-  point: { clientX: number; clientY: number },
-  vertical: boolean,
+  point: { clientX: number },
 ) {
   const rect = rail.getBoundingClientRect()
-  if (vertical) {
-    return rect.height ? (rect.bottom - point.clientY) / rect.height : 0
-  }
   const ratio = rect.width ? (point.clientX - rect.left) / rect.width : 0
   return isRtl(rail) ? 1 - ratio : ratio
 }

@@ -7,7 +7,6 @@ import { fromRatio, snap, toPercent } from '../utils/scale'
 interface Options {
   scale: Scale
   values: number[]
-  vertical: boolean
   disabled: boolean
   move: (base: number[], index: number, raw: number) => number[]
   commit: (values: number[]) => void
@@ -39,13 +38,13 @@ function pickThumb(values: number[], pointerValue: number, onThumb: boolean) {
 
 /** Pointer interaction: click on the track, drag a knob. */
 export function useSliderDrag(options: Options) {
-  const { scale, values, vertical, disabled, move, commit, onGrab } = options
+  const { scale, values, disabled, move, commit, onGrab } = options
   const railRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef<Drag | null>(null)
   const [dragging, setDragging] = useState(false)
 
   const ratioAt = (e: PointerEvent) =>
-    railRef.current ? pointerRatio(railRef.current, e, vertical) : 0
+    railRef.current ? pointerRatio(railRef.current, e) : 0
 
   const onPointerDown = (e: PointerEvent<HTMLElement>) => {
     if (disabled || e.button !== 0 || dragRef.current) return

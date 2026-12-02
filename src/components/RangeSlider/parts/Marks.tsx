@@ -1,9 +1,9 @@
-import type { Scale, SliderMark } from '../types'
+import type { Scale, SliderItem } from '../types'
 import { classNames, cssVars } from '../utils/dom'
 import { toPercent } from '../utils/scale'
 
 interface MarksProps {
-  marks: SliderMark[]
+  marks: SliderItem[]
   scale: Scale
   /** Selected interval; marks inside it are drawn as active. */
   from: number

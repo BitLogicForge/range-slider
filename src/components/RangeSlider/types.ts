@@ -1,33 +1,48 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-export interface SliderMark {
+/** One stop on the slider. `label` is optional. */
+export interface SliderItem {
   value: number
   label?: ReactNode
 }
+
+export type SliderMark = SliderItem
 
 /** What the component hands to callbacks: a number, or a pair in range mode. */
 export type SliderValue = number | [number, number]
 
 interface BaseProps {
+  /**
+   * Stops supplied as data, e.g. from an API: `{ value, label }` or `{ value }`.
+   * The knobs can only land on these values; `min`, `max` and `step` are
+   * ignored, and the items are drawn as marks unless `marks` says otherwise.
+   */
+  data?: SliderItem[]
   min?: number
   max?: number
   step?: number
-  /** Jump for PageUp / PageDown / Shift+Arrow. Defaults to 10 steps. */
+  /**
+   * Jump for PageUp / PageDown / Shift+Arrow. Defaults to 10 steps. With
+   * `data` it counts items and defaults to about a fifth of the list.
+   */
   largeStep?: number
   /** Range only: the smallest gap the two knobs may have. */
   minDistance?: number
   disabled?: boolean
-  orientation?: 'horizontal' | 'vertical'
   /** `sm` | `md` | `lg`, or any name added with the `.rs-size()` Less mixin. */
   size?: string
   /** A key of `@rs-palette`, or any name added with `.rs-theme()`. */
   color?: string
   /** `true` = a tick on every step; or explicit values / `{ value, label }`. */
-  marks?: boolean | Array<number | SliderMark>
+  marks?: boolean | Array<number | SliderItem>
   /** `auto` shows the value bubble on hover, focus and drag. */
   tooltip?: 'auto' | 'always' | 'never'
-  /** Used for the tooltip and for `aria-valuetext`. */
-  formatValue?: (value: number) => string
+  /**
+   * Text for the tooltip and `aria-valuetext`. Receives the matching `data`
+   * item when there is one. Without a formatter the item's label is shown,
+   * or the plain value.
+   */
+  formatValue?: (value: number, item?: SliderItem) => string
   /** Renders hidden input(s) so the value is submitted with a form. */
   name?: string
   id?: string
@@ -73,4 +88,6 @@ export interface Scale {
   range: boolean
   /** Smallest allowed distance between the two knobs (0 for a single knob). */
   gap: number
+  /** Sorted values from `data`; `null` when the slider runs on min/max/step. */
+  stops: number[] | null
 }

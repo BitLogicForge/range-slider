@@ -5,6 +5,29 @@ import './App.less'
 
 const money = (v: number) => `$${v.toLocaleString('en-US')}`
 
+// Stand-ins for data that would come from an API.
+const plans = [
+  { value: 5, label: 'Free' },
+  { value: 50, label: 'Basic' },
+  { value: 200, label: 'Pro' },
+  { value: 500, label: 'Team' },
+]
+const sizes = [64, 128, 256, 512, 1024, 2048].map((value) => ({ value }))
+
+// Years 2010–2018, each labelled with its own number.
+const years = Array.from({ length: 9 }, (_, i) => ({
+  value: 2010 + i,
+  label: String(2010 + i),
+}))
+
+// Months 1–12: short name under the tick, full name in the tooltip.
+const monthName = (month: number, format: 'short' | 'long') =>
+  new Date(2000, month - 1).toLocaleString('en-US', { month: format })
+const months = Array.from({ length: 12 }, (_, i) => ({
+  value: i + 1,
+  label: monthName(i + 1, 'short'),
+}))
+
 function Item(props: { title: string; value?: string; children: ReactNode }) {
   return (
     <section className="demo__item">
@@ -22,6 +45,11 @@ function App() {
   const [price, setPrice] = useState<[number, number]>([200, 750])
   const [committed, setCommitted] = useState<[number, number]>([200, 750])
   const [temp, setTemp] = useState(21)
+  const [plan, setPlan] = useState(50)
+  const [storage, setStorage] = useState<[number, number]>([128, 1024])
+  const [yearSpan, setYearSpan] = useState<[number, number]>([2012, 2016])
+  const [month, setMonth] = useState(6)
+  const [monthSpan, setMonthSpan] = useState<[number, number]>([3, 9])
   const [hours, setHours] = useState<[number, number]>([9, 17])
 
   return (
@@ -87,6 +115,60 @@ function App() {
           />
         </Item>
 
+        <Item title="Data: { value, label } items" value={`${plan} GB`}>
+          <RangeSlider data={plans} value={plan} onChange={setPlan} aria-label="Plan" />
+        </Item>
+
+        <Item
+          title="Data: { value } only, with a formatter"
+          value={`${storage[0]} – ${storage[1]} GB`}
+        >
+          <RangeSlider
+            range
+            data={sizes}
+            value={storage}
+            onChange={setStorage}
+            formatValue={(v) => (v >= 1024 ? `${v / 1024} TB` : `${v} GB`)}
+            aria-label="Storage"
+          />
+        </Item>
+
+        <Item title="Years 2010–2018" value={`${yearSpan[0]} – ${yearSpan[1]}`}>
+          <RangeSlider
+            range
+            data={years}
+            value={yearSpan}
+            onChange={setYearSpan}
+            aria-label="Years"
+            thumbLabels={['From year', 'To year']}
+          />
+        </Item>
+
+        <Item title="Month" value={monthName(month, 'long')}>
+          <RangeSlider
+            data={months}
+            value={month}
+            onChange={setMonth}
+            formatValue={(v) => monthName(v, 'long')}
+            aria-label="Month"
+          />
+        </Item>
+
+        <Item
+          title="Month range"
+          value={`${monthName(monthSpan[0], 'long')} – ${monthName(monthSpan[1], 'long')}`}
+        >
+          <RangeSlider
+            range
+            data={months}
+            value={monthSpan}
+            onChange={setMonthSpan}
+            formatValue={(v) => monthName(v, 'long')}
+            aria-label="Months"
+            thumbLabels={['From month', 'To month']}
+          />
+        </Item>
+
         <Item title="Sizes: sm, md, lg, and a custom xl">
           <div className="demo__stack">
             <RangeSlider size="sm" defaultValue={25} aria-label="Small" />
@@ -118,29 +200,6 @@ function App() {
               range
               defaultValue={[25, 75]}
               aria-label="Disabled range"
-            />
-          </div>
-        </Item>
-
-        <Item title="Vertical">
-          <div className="demo__row">
-            <RangeSlider orientation="vertical" defaultValue={60} aria-label="Level" />
-            <RangeSlider
-              orientation="vertical"
-              range
-              defaultValue={[20, 70]}
-              color="neutral"
-              aria-label="Band"
-            />
-            <RangeSlider
-              orientation="vertical"
-              step={25}
-              defaultValue={50}
-              marks={[0, 25, 50, 75, 100].map((value) => ({
-                value,
-                label: `${value}%`,
-              }))}
-              aria-label="Zoom"
             />
           </div>
         </Item>

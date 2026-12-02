@@ -11,9 +11,26 @@ const decimals = (n: number) => {
   return Math.max(0, fraction.length - Number(exponent))
 }
 
+/** Sorted, de-duplicated values of the `data` prop, or `null` without data. */
+function toStops(data: RangeSliderProps['data']) {
+  const values = (data ?? [])
+    .map((item) => item.value)
+    .filter(Number.isFinite)
+    .sort((a, b) => a - b)
+  const stops = values.filter((v, i) => v !== values[i - 1])
+  return stops.length > 0 ? stops : null
+}
+
+/** The stop closest to `raw`; the lower one on a tie. */
+const nearestStop = (stops: number[], raw: number) =>
+  stops.reduce((best, stop) =>
+    Math.abs(stop - raw) < Math.abs(best - raw) ? stop : best,
+  )
+
 export function createScale(props: RangeSliderProps): Scale {
-  const min = props.min ?? 0
-  const max = Math.max(props.max ?? 100, min)
+  const stops = toStops(props.data)
+  const min = stops ? stops[0] : (props.min ?? 0)
+  const max = stops ? stops[stops.length - 1] : Math.max(props.max ?? 100, min)
   const step = props.step && props.step > 0 ? props.step : 1
   const span = max - min
   const range = props.range === true
@@ -23,6 +40,7 @@ export function createScale(props: RangeSliderProps): Scale {
     step,
     span,
     range,
+    stops,
     precision: Math.min(Math.max(decimals(step), decimals(min)), 20),
     gap: range ? clamp(props.minDistance ?? 0, 0, span) : 0,
   }
@@ -36,8 +54,9 @@ export const toPercent = ({ min, span }: Scale, value: number) =>
 export const fromRatio = ({ min, span }: Scale, ratio: number) =>
   min + ratio * span
 
-/** Rounds to the step grid and clamps to [min, max]. */
-export function snap({ min, max, step, precision }: Scale, raw: number) {
+/** Rounds to the nearest stop, or to the step grid, within [min, max]. */
+export function snap({ min, max, step, precision, stops }: Scale, raw: number) {
+  if (stops) return nearestStop(stops, raw)
   const stepped = min + Math.round((raw - min) / step) * step
   // The last partial step still reaches max when (max - min) % step !== 0.
   const nearest = Math.abs(raw - max) < Math.abs(raw - stepped) ? max : stepped
@@ -53,10 +72,15 @@ export function constrain(
 ) {
   const next = snap(scale, raw)
   if (!scale.range) return next
-  const { min, max, gap } = scale
-  return index === 0
-    ? clamp(next, min, Math.max(min, values[1] - gap))
-    : clamp(next, Math.min(max, values[0] + gap), max)
+  const { min, max, gap, stops } = scale
+  const [lo, hi] =
+    index === 0
+      ? [min, Math.max(min, values[1] - gap)]
+      : [Math.min(max, values[0] + gap), max]
+  if (!stops) return clamp(next, lo, hi)
+  // Only stops the other knob leaves room for; stay put if there are none.
+  const reachable = stops.filter((stop) => stop >= lo && stop <= hi)
+  return reachable.length > 0 ? nearestStop(reachable, raw) : values[index]
 }
 
 /** Turns any `value` / `defaultValue` prop into a sorted, in-bounds array. */
