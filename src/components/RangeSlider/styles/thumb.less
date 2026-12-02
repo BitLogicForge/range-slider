@@ -1,0 +1,66 @@
+// Thumb (knob)
+.rs {
+  &__thumb {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 50%;
+    inset-inline-start: var(--rs-pos);
+    inline-size: var(--rs-thumb-size);
+    block-size: var(--rs-thumb-size);
+    margin-block-start: calc(var(--rs-thumb-size) / -2);
+    margin-inline-start: calc(var(--rs-thumb-size) / -2);
+    border: var(--rs-thumb-border-width) solid var(--rs-thumb-border-color);
+    border-radius: var(--rs-thumb-radius);
+    background: var(--rs-thumb-color);
+    box-shadow: var(--rs-thumb-shadow);
+    outline: none;
+    cursor: grab;
+    transition:
+      inset var(--rs-transition) ease-out,
+      box-shadow var(--rs-transition),
+      transform var(--rs-transition);
+
+    // Larger invisible hit area for fingers.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(-1 * var(--rs-hit-area));
+      border-radius: 50%;
+    }
+
+    &:hover {
+      box-shadow:
+        var(--rs-thumb-shadow),
+        0 0 0 var(--rs-halo-size) var(--rs-halo-color);
+    }
+
+    &:focus-visible {
+      outline: var(--rs-focus-ring-width) solid var(--rs-accent);
+      outline-offset: var(--rs-focus-ring-offset);
+    }
+
+    // Last-touched thumb sits on top, so overlapping thumbs stay reachable.
+    &--active {
+      z-index: 2;
+    }
+  }
+
+  &--dragging {
+    cursor: grabbing;
+  }
+
+  &--dragging &__thumb {
+    cursor: grabbing;
+    // Follow the pointer 1:1 – no easing lag while dragging.
+    transition:
+      box-shadow var(--rs-transition),
+      transform var(--rs-transition);
+  }
+
+  &--dragging &__thumb--active {
+    transform: scale(var(--rs-thumb-active-scale));
+    box-shadow:
+      var(--rs-thumb-shadow),
+      0 0 0 var(--rs-halo-size) var(--rs-halo-color);
+  }
+}

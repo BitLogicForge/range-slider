@@ -1,0 +1,44 @@
+// Tick marks and their labels
+.rs {
+  &__mark {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: var(--rs-pos);
+    inline-size: var(--rs-mark-size);
+    block-size: var(--rs-mark-size);
+    margin-block-start: calc(var(--rs-mark-size) / -2);
+    margin-inline-start: calc(var(--rs-mark-size) / -2);
+    border-radius: 50%;
+    background: var(--rs-mark-color);
+    pointer-events: none;
+
+    &--active {
+      background: var(--rs-mark-active-color);
+    }
+  }
+
+  // Zero-size anchor + centred flex child = centring that needs no transform
+  // and works in both writing directions.
+  &__label {
+    position: absolute;
+    inset-block-start: calc(50% + var(--rs-track-size) / 2 + var(--rs-label-gap));
+    inset-inline-start: var(--rs-pos);
+    display: flex;
+    justify-content: center;
+    inline-size: 0;
+    color: var(--rs-label-color);
+    font-size: var(--rs-label-font-size);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    transition: color var(--rs-transition);
+
+    &--active {
+      color: var(--rs-label-active-color);
+    }
+  }
+
+  // Reserve room for the labels so they don't overlap what follows.
+  &--labelled {
+    margin-block-end: calc(var(--rs-label-gap) + var(--rs-label-font-size) * 1.2);
+  }
+}

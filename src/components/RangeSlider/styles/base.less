@@ -1,0 +1,65 @@
+// Root element: custom properties and layout
+.rs {
+  --rs-accent: @rs-accent;
+  --rs-track-color: @rs-track-color;
+  --rs-thumb-color: @rs-thumb-color;
+  --rs-thumb-border-color: @rs-thumb-border-color;
+  --rs-mark-color: @rs-mark-color;
+  --rs-mark-active-color: @rs-mark-active-color;
+  --rs-label-color: @rs-label-color;
+  --rs-label-active-color: @rs-label-active-color;
+  --rs-tooltip-bg: @rs-tooltip-bg;
+  --rs-tooltip-color: @rs-tooltip-color;
+
+  --rs-track-size: @rs-track-size;
+  --rs-track-radius: @rs-track-radius;
+  --rs-thumb-size: @rs-thumb-size;
+  --rs-thumb-radius: @rs-thumb-radius;
+  --rs-thumb-border-width: @rs-thumb-border-width;
+  --rs-thumb-shadow: @rs-thumb-shadow;
+  --rs-thumb-active-scale: @rs-thumb-active-scale;
+  --rs-hit-area: @rs-hit-area;
+  --rs-halo-size: @rs-halo-size;
+  --rs-halo-color: color-mix(in srgb, var(--rs-accent) @rs-halo-opacity, transparent);
+  --rs-focus-ring-width: @rs-focus-ring-width;
+  --rs-focus-ring-offset: @rs-focus-ring-offset;
+  --rs-vertical-length: @rs-vertical-length;
+
+  --rs-mark-size: @rs-mark-size;
+  --rs-label-font-size: @rs-label-font-size;
+  --rs-label-gap: @rs-label-gap;
+
+  --rs-tooltip-font-size: @rs-tooltip-font-size;
+  --rs-tooltip-padding: @rs-tooltip-padding;
+  --rs-tooltip-radius: @rs-tooltip-radius;
+  --rs-tooltip-gap: @rs-tooltip-gap;
+  --rs-tooltip-arrow-size: @rs-tooltip-arrow-size;
+
+  --rs-transition: @rs-transition;
+  --rs-disabled-opacity: @rs-disabled-opacity;
+
+  // Set by the component: selected interval as a percentage of the rail.
+  --rs-start: 0%;
+  --rs-end: 0%;
+
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: max(var(--rs-thumb-size), var(--rs-track-size));
+  // Half a thumb of padding keeps the thumbs inside the component's own box.
+  padding-inline: calc(var(--rs-thumb-size) / 2);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y; // vertical page scroll still works over the slider
+  line-height: 1;
+  text-align: start;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}

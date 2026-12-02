@@ -1,0 +1,88 @@
+// The slider's options and mixins (neither file emits any CSS by itself).
+@import './components/RangeSlider/styles/variables.less';
+@import './components/RangeSlider/styles/mixins.less';
+
+// ---- Custom variants, built with the slider's own mixins ----------------------
+.rs-size(xl; 12px; 34px; 15px);
+.rs-theme(brand; #ff5a1f; #ffe4d6);
+
+// ---- A fully restyled slider, using only custom properties --------------------
+.rs.demo-square {
+  --rs-accent: #0ea5e9;
+  --rs-track-size: 10px;
+  --rs-track-radius: 2px;
+  --rs-thumb-size: 22px;
+  --rs-thumb-radius: 4px;
+  --rs-thumb-color: var(--rs-accent);
+  --rs-thumb-border-color: #fff;
+  --rs-thumb-border-width: 3px;
+  --rs-tooltip-bg: var(--rs-accent);
+  --rs-tooltip-radius: 2px;
+}
+
+// ---- Page -------------------------------------------------------------------
+.demo {
+  display: grid;
+  gap: 40px;
+  padding: 48px 32px 96px;
+  text-align: start;
+
+  @media (max-width: 640px) {
+    padding: 32px 16px 64px;
+  }
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: 36px;
+    letter-spacing: -0.8px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 40px 56px;
+  }
+
+  &__item {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    min-width: 0;
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    label,
+    strong {
+      color: var(--text-h);
+      font-weight: 600;
+    }
+
+    output {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  // Room for a tooltip that is always visible.
+  .rs--tooltip-always {
+    margin-block-start: 24px;
+  }
+
+  &__stack {
+    display: grid;
+    gap: 22px;
+  }
+
+  &__row {
+    display: flex;
+    gap: 72px;
+    padding-inline-start: 48px;
+  }
+}

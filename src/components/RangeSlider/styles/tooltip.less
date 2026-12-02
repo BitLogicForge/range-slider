@@ -1,0 +1,44 @@
+// Value tooltip
+.rs {
+  &__tooltip {
+    position: absolute;
+    inset-block-end: calc(100% + var(--rs-tooltip-gap));
+    left: 50%;
+    padding: var(--rs-tooltip-padding);
+    border-radius: var(--rs-tooltip-radius);
+    background: var(--rs-tooltip-bg);
+    color: var(--rs-tooltip-color);
+    font-size: var(--rs-tooltip-font-size);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.92);
+    transform-origin: 50% 100%;
+    transition:
+      opacity var(--rs-transition),
+      transform var(--rs-transition);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      inline-size: var(--rs-tooltip-arrow-size);
+      block-size: var(--rs-tooltip-arrow-size);
+      margin: calc(var(--rs-tooltip-arrow-size) / -2) 0 0 calc(var(--rs-tooltip-arrow-size) / -2);
+      background: inherit;
+      transform: rotate(45deg);
+    }
+  }
+
+  &--tooltip-always &__tooltip,
+  &--tooltip-auto &__thumb:hover &__tooltip,
+  &--tooltip-auto &__thumb:focus-visible &__tooltip,
+  &--tooltip-auto&--dragging &__thumb--active &__tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}

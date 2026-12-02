@@ -1,0 +1,38 @@
+// Rail and fill
+.rs {
+  &__rail,
+  &__fill {
+    position: absolute;
+    inset-block-start: 50%;
+    block-size: var(--rs-track-size);
+    margin-block-start: calc(var(--rs-track-size) / -2);
+    border-radius: var(--rs-track-radius);
+  }
+
+  &__rail {
+    inset-inline: 0;
+    background: var(--rs-track-color);
+  }
+
+  &__inner {
+    position: relative;
+    block-size: 100%;
+  }
+
+  &__fill {
+    inset-inline-start: var(--rs-start);
+    inset-inline-end: calc(100% - var(--rs-end));
+    background: var(--rs-accent);
+    transition: inset var(--rs-transition) ease-out;
+  }
+
+  // Follow the pointer 1:1 while dragging.
+  &--dragging &__fill {
+    transition: none;
+  }
+
+  // One thumb: the fill runs from the very edge of the rail.
+  &--single &__fill {
+    margin-inline-start: calc(var(--rs-thumb-size) / -2);
+  }
+}

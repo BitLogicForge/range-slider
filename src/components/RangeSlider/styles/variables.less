@@ -1,0 +1,66 @@
+// Options. Every variable is also published as a CSS custom property
+// in base.less, so it can be overridden at compile time or at runtime.
+
+// ---- Colours ----------------------------------------------------------------
+@rs-accent: #6366f1; // fill, thumb border, focus ring
+@rs-track-color: #e2e4e9; // unfilled rail
+@rs-thumb-color: #fff;
+@rs-thumb-border-color: var(--rs-accent);
+@rs-mark-color: #a5a9b4; // tick on the unfilled rail
+@rs-mark-active-color: #fff; // tick on the filled part
+@rs-label-color: #6b7280;
+@rs-label-active-color: #111827;
+@rs-tooltip-bg: #111827;
+@rs-tooltip-color: #fff;
+
+// ---- Dark scheme (set @rs-dark-mode: false to drop it from the output) --------
+@rs-dark-mode: true;
+@rs-dark-accent: #818cf8;
+@rs-dark-track-color: #3a3d4a;
+@rs-dark-thumb-color: #16171d;
+@rs-dark-mark-color: #6b7080;
+@rs-dark-mark-active-color: #16171d;
+@rs-dark-label-color: #9ca3af;
+@rs-dark-label-active-color: #f3f4f6;
+@rs-dark-tooltip-bg: #f3f4f6;
+@rs-dark-tooltip-color: #111827;
+
+// ---- Geometry ---------------------------------------------------------------
+@rs-track-size: 6px; // rail thickness
+@rs-track-radius: 999px;
+@rs-thumb-size: 20px;
+@rs-thumb-radius: 50%;
+@rs-thumb-border-width: 2px;
+@rs-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+@rs-thumb-active-scale: 1.1; // while pressed
+@rs-hit-area: 10px; // invisible padding around the thumb for touch
+@rs-halo-size: 7px; // hover / drag ring
+@rs-halo-opacity: 18%;
+@rs-focus-ring-width: 2px;
+@rs-focus-ring-offset: 2px;
+@rs-vertical-length: 200px; // height of a vertical slider
+
+// ---- Marks & labels ---------------------------------------------------------
+@rs-mark-size: 4px;
+@rs-label-font-size: 12px;
+@rs-label-gap: 8px; // rail edge → label
+
+// ---- Tooltip ----------------------------------------------------------------
+@rs-tooltip-font-size: 12px;
+@rs-tooltip-padding: 3px 8px;
+@rs-tooltip-radius: 6px;
+@rs-tooltip-gap: 10px; // thumb → tooltip
+@rs-tooltip-arrow-size: 6px;
+
+// ---- Behaviour --------------------------------------------------------------
+@rs-transition: 120ms; // 0s disables all motion
+@rs-disabled-opacity: 0.45;
+
+// ---- Variants ---------------------------------------------------------------
+// Each key becomes a `.rs--<key>` class (the `color` prop of the component).
+@rs-palette: {
+  success: #16a34a;
+  warning: #d97706;
+  danger: #dc2626;
+  neutral: #475569;
+};

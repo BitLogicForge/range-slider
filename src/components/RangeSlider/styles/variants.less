@@ -1,0 +1,23 @@
+// Dark scheme, sizes and colour palette
+
+// ---- Dark scheme -----------------------------------------------------------
+// Kept before the variants so palette classes still win in dark mode.
+& when (@rs-dark-mode = true) {
+  @media (prefers-color-scheme: dark) {
+    .rs {
+      .rs-dark-vars();
+    }
+  }
+}
+
+// ---- Sizes ------------------------------------------------------------------
+.rs-size(sm; 4px; 14px; 11px);
+.rs-size(md; @rs-track-size; @rs-thumb-size; @rs-label-font-size);
+.rs-size(lg; 8px; 26px; 14px);
+
+// ---- Colours ----------------------------------------------------------------
+each(@rs-palette, {
+  .rs--@{key} {
+    --rs-accent: @value;
+  }
+});

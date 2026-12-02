@@ -1,0 +1,33 @@
+// Mixins for building your own variants.
+
+// .rs-size(xl; 10px; 32px; 14px)  →  <RangeSlider size="xl" />
+.rs-size(@name; @track; @thumb; @font: @rs-label-font-size) {
+  .rs--@{name} {
+    --rs-track-size: @track;
+    --rs-thumb-size: @thumb;
+    --rs-label-font-size: @font;
+    --rs-tooltip-font-size: @font;
+  }
+}
+
+// .rs-theme(brand; #ff5a1f)  →  <RangeSlider color="brand" />
+.rs-theme(@name; @accent; @track: ~'') {
+  .rs--@{name} {
+    --rs-accent: @accent;
+    & when not (@track = ~'') {
+      --rs-track-color: @track;
+    }
+  }
+}
+
+.rs-dark-vars() {
+  --rs-accent: @rs-dark-accent;
+  --rs-track-color: @rs-dark-track-color;
+  --rs-thumb-color: @rs-dark-thumb-color;
+  --rs-mark-color: @rs-dark-mark-color;
+  --rs-mark-active-color: @rs-dark-mark-active-color;
+  --rs-label-color: @rs-dark-label-color;
+  --rs-label-active-color: @rs-dark-label-active-color;
+  --rs-tooltip-bg: @rs-dark-tooltip-bg;
+  --rs-tooltip-color: @rs-dark-tooltip-color;
+}

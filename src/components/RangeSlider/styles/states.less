@@ -1,0 +1,17 @@
+// Disabled state
+.rs {
+  &--disabled {
+    opacity: var(--rs-disabled-opacity);
+    cursor: not-allowed;
+    filter: grayscale(1);
+  }
+
+  &--disabled &__thumb {
+    cursor: not-allowed;
+    box-shadow: var(--rs-thumb-shadow);
+  }
+
+  &--disabled &__tooltip {
+    display: none;
+  }
+}

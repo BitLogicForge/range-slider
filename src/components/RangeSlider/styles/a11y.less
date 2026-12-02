@@ -1,0 +1,33 @@
+// Reduced motion and forced colours
+
+@media (prefers-reduced-motion: reduce) {
+  .rs {
+    --rs-transition: 0s;
+  }
+}
+
+@media (forced-colors: active) {
+  .rs {
+    --rs-accent: Highlight;
+    --rs-track-color: ButtonText;
+    --rs-thumb-color: ButtonFace;
+    --rs-thumb-border-color: ButtonText;
+    --rs-mark-color: ButtonFace;
+    --rs-mark-active-color: HighlightText;
+    --rs-label-color: CanvasText;
+    --rs-label-active-color: CanvasText;
+
+    &__fill,
+    &__rail,
+    &__mark {
+      forced-color-adjust: none;
+    }
+
+    &--disabled {
+      --rs-accent: GrayText;
+      --rs-track-color: GrayText;
+      --rs-thumb-border-color: GrayText;
+      opacity: 1;
+    }
+  }
+}
